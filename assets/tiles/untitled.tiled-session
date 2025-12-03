@@ -1,0 +1,180 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "level-1.tmx",
+    "expandedProjectPaths": [
+    ],
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "/Users/aqulu/Development/gamedev_lessons/pixel_adventure/assets/tiles/Level-01.tmx": {
+            "scale": 1.1296093749999998,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 320.0221315443669,
+                "y": 183.69181824469192
+            }
+        },
+        "/Users/aqulu/Development/gamedev_lessons/pixel_adventure/assets/tiles/Level-02.tmx": {
+            "scale": 1.1296093749999998,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 320.0221315443669,
+                "y": 183.69181824469192
+            }
+        },
+        "/Users/aqulu/Development/gamedev_lessons/pixel_adventure/assets/tiles/Pixel Adventure.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_deathDrown.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_deathFaint.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_deathPit.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_edgeGrab.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_flap.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_idle.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_jump.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_run.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_dash_slide.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_enemy_beetle.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_enemy_butterfly.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_fx_large.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_fx_small.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_item_egg.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_item_feather.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_phoenixDash_doublejump.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_phoenixDash_idle.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_phoenixDash_jump.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_phoenixDash_run.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_poof.tsx": {
+            "scaleInDock": 0.5746
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/anim/spritesheet_poof_orange.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/flutter_runnergame_map_A.tmx": {
+            "expandedObjectLayers": [
+                49,
+                8,
+                9
+            ],
+            "scale": 0.4574,
+            "selectedLayer": 14,
+            "viewCenter": {
+                "x": 4192.173152601661,
+                "y": 1599.2566681241801
+            }
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/objects/tile_enemies_v2.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/objects/tile_forest_trees_back_v02.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/objects/tile_forest_trees_front_v02.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/objects/tile_items_v2.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/tiles/tile_decorations_v01.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/tiles/tile_forest_bushes_v02.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/tiles/tile_forest_bushes_v03.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/tiles/tile_forest_ground_v04.tsx": {
+            "scaleInDock": 0.2761
+        },
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/tiles/tile_treehouse.tsx": {
+            "scaleInDock": 0.3004
+        },
+        "animationFlag.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "level-1.tmx": {
+            "expandedObjectLayers": [
+                4,
+                2,
+                3
+            ],
+            "scale": 1.0832,
+            "selectedLayer": 4,
+            "viewCenter": {
+                "x": 1953.009601181684,
+                "y": 661.4660265878879
+            }
+        },
+        "level1Envi.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "level1grondts.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "level1propsts.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        }
+    },
+    "last.imagePath": "/Users/aqulu/Development/gamedev_lessons/task-s/run_and_jump/assets/images/tilesets/animations",
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+        "level-1.tmx"
+    ],
+    "project": "untitled.tiled-project",
+    "recentFiles": [
+        "level-1.tmx",
+        "/Users/aqulu/Development/gamedev_lessons/pixel_adventure/assets/tiles/Level-01.tmx",
+        "/Users/aqulu/Development/gamedev_lessons/pixel_adventure/assets/tiles/Level-02.tmx",
+        "/Users/aqulu/Development/gamedev_lessons/super_dash/assets/map/flutter_runnergame_map_A.tmx",
+        "animationFlag.tsx",
+        "level1grondts.tsx",
+        "level1Envi.tsx",
+        "level1propsts.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx"
+}
