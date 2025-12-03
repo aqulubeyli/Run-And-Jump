@@ -6,6 +6,7 @@ import 'package:run_and_jump/components/coin.dart';
 import 'package:run_and_jump/components/ground.dart';
 import 'package:run_and_jump/components/pig.dart';
 import 'package:run_and_jump/components/platforms.dart';
+import 'package:run_and_jump/components/snake.dart';
 import 'package:run_and_jump/player.dart';
 
 class Level extends World {
@@ -42,6 +43,13 @@ class Level extends World {
               size: Vector2(point.width, point.height),
             );
             add(pig);
+            break;
+          case 'Snake':
+            final snake = Snake(
+              position: Vector2(point.x, point.y),
+              size: Vector2(point.width, point.height),
+            );
+            add(snake);
             break;
           default:
             print("Unknown spawnpoint not handled");

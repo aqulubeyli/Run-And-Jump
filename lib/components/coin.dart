@@ -4,7 +4,7 @@ import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 
 class Coin extends SpriteAnimationComponent with HasGameReference {
-  Coin({position, size}) : super(position: position, size: size);
+  Coin({super.position, super.size});
 
   final double stepTime = 0.05;
   final textureSize = Vector2.all(32);

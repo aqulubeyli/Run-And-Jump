@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:run_and_jump/components/ground.dart';
 import 'package:run_and_jump/components/pig.dart';
 import 'package:run_and_jump/components/platforms.dart';
+import 'package:run_and_jump/components/snake.dart';
 
 enum PlayerState { running, hit, jumping, falling }
 
@@ -19,7 +20,7 @@ class Player extends SpriteAnimationGroupComponent
   double gravity = 2000;
   bool isOnGround = false;
   double speed = 150;
-  final double jumpForce = -630;
+  final double jumpForce = -640;
   double lastDt = 0.016;
 
   // Button
@@ -93,13 +94,6 @@ class Player extends SpriteAnimationGroupComponent
     };
     current = PlayerState.running;
 
-    // add(RectangleHitbox());
-    // add(
-    //   RectangleHitbox(
-    //     size: Vector2(30, size.y), // Ширина 20, высота 30
-    //     // anchor: Anchor.center, // Якорь для позиционирования
-    //   ),
-    // );
     // ИСПРАВЛЕНИЕ: Создаём hitbox по центру игрока
     final hitboxWidth = 25.0; // Уменьшенная ширина hitbox
     final hitboxHeight = size.y; // Высота остаётся той же
@@ -219,7 +213,7 @@ class Player extends SpriteAnimationGroupComponent
       }
     }
 
-    if (other is Pig) {
+    if (other is Pig || other is Snake) {
       if (velocity.x > 0) {
         print("*****BUMM");
         isPlayerHit = true;
