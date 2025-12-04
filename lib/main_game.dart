@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:flame/events.dart';
 import 'package:flame/experimental.dart';
 import 'package:flame/game.dart';
 import 'package:flame/input.dart';
@@ -14,57 +12,29 @@ import 'package:run_and_jump/player.dart';
 
 class MainGame extends FlameGame
     with HasCollisionDetection, HasKeyboardHandlerComponents {
-  late Player player;
-  late Level level;
+  Player player = Player(position: Vector2.zero());
   late ButtonComponent jumpButton;
+  late CameraComponent cam;
+  // late Level level;
+  List<String> levelNames = ['level-1', 'level-1'];
+  int currentLevelIndex = 0;
+
+  // КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ: Фиксированное разрешение игры
+  static const double gameWidth = 640;
+  static const double gameHeight = 360;
 
   @override
   Future<void> onLoad() async {
-    debugMode = true;
+    debugMode = false;
 
-    // Создаём игрока
-    player = Player(position: Vector2.zero());
-
-    // Создаём уровень и передаём в него игрока
-    level = Level(levelName: 'level-1.tmx', player: player);
-
-    // Устанавливаем level как world
-    world = level;
-
-    // Настраиваем камеру после загрузки уровня
-    await level.loaded;
-
-    camera.viewfinder.anchor = Anchor.center;
-    camera.follow(player);
-
-    // Границы камеры устанавливаем после загрузки уровня
-    camera.setBounds(
-      Rectangle.fromLTWH(500, -220, level.mapSize.x - 400, level.mapSize.y),
-    );
-
-    final parallaxBackground = await loadParallaxComponent(
-      [
-        ParallaxImageData('parallax/plx-1.png'),
-        ParallaxImageData('parallax/plx-2.png'),
-        ParallaxImageData('parallax/plx-3.png'),
-        ParallaxImageData('parallax/plx-4.png'),
-        ParallaxImageData('parallax/plx-5.png'),
-        ParallaxImageData('parallax/plx-6.png'),
-      ],
-      baseVelocity: Vector2(10, 0),
-      velocityMultiplierDelta: Vector2(1.4, 0),
-    );
-
-    // Add the parallax as the backdrop.
-    camera.backdrop.add(parallaxBackground);
-
-    _addJumpButton();
+    _createJumpButton();
+    _loadLevel();
 
     return super.onLoad();
   }
 
-  void _addJumpButton() {
-    // Jump button (positioned on the right side)
+  void _createJumpButton() {
+    // КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ: Используем фиксированное разрешение
     jumpButton = ButtonComponent(
       button: CircleComponent(
         radius: 40,
@@ -74,7 +44,7 @@ class MainGame extends FlameGame
         radius: 40,
         paint: Paint()..color = Colors.red.withOpacity(0.8),
       ),
-      position: Vector2(size.x - 80, size.y - 80), // Позиция кнопки
+      position: Vector2(gameWidth - 80, gameHeight - 80),
       anchor: Anchor.center,
       onPressed: () {
         player.onJumpButtonPressed();
@@ -83,7 +53,57 @@ class MainGame extends FlameGame
         player.onJumpButtonReleased();
       },
     );
+  }
 
-    camera.viewport.add(jumpButton);
+  void loadNextLevel() {
+    removeWhere((component) => component is Level);
+
+    if (currentLevelIndex < levelNames.length - 1) {
+      currentLevelIndex++;
+      _loadLevel();
+    } else {
+      // no more levels
+      currentLevelIndex = 0;
+      _loadLevel();
+    }
+  }
+
+  void _loadLevel() {
+    Future.delayed(const Duration(seconds: 1), () async {
+      Level world = Level(
+        player: player,
+        levelName: levelNames[currentLevelIndex],
+      );
+
+      cam = CameraComponent.withFixedResolution(
+        world: world,
+        width: gameWidth, //640,
+        height: gameHeight, //360,
+      );
+      cam.viewfinder.anchor = Anchor.center;
+      // Добавляем Parallax в backdrop
+      final parallaxBackground = await loadParallaxComponent(
+        [
+          ParallaxImageData('parallax/plx-1.png'),
+          ParallaxImageData('parallax/plx-2.png'),
+          ParallaxImageData('parallax/plx-3.png'),
+          ParallaxImageData('parallax/plx-4.png'),
+          ParallaxImageData('parallax/plx-5.png'),
+          ParallaxImageData('parallax/plx-6.png'),
+        ],
+        baseVelocity: Vector2(10, 0),
+        velocityMultiplierDelta: Vector2(1.4, 0),
+      );
+      cam.backdrop.add(parallaxBackground);
+
+      // cam.backdrop.add(jumpButton);
+      await addAll([cam, world]);
+      await world.loaded;
+
+      final mapSize = world.mapSize;
+      cam.setBounds(Rectangle.fromLTWH(0, 0, mapSize.x, mapSize.y));
+      cam.follow(player);
+      cam.viewport.add(jumpButton);
+    });
   }
 }

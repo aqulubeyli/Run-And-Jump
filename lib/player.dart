@@ -120,38 +120,42 @@ class Player extends SpriteAnimationGroupComponent
     super.update(dt);
 
     lastDt = dt;
-    // Уменьшаем таймер hit
+
     if (hitTimer > 0) {
       hitTimer -= dt;
       if (hitTimer <= 0) {
-        isPlayerHit = false; // Анимация завершена
+        isPlayerHit = false;
+        velocity.x = speed; // Восстанавливаем скорость после hit
       }
     }
 
-    // Уменьшаем таймер буфера прыжка
     if (jumpBufferTimer > 0) {
       jumpBufferTimer -= dt;
     }
 
-    // Если была нажата кнопка и есть буфер, пробуем прыгнуть
-    if (jumpBufferTimer > 0 && isOnGround) {
+    if (jumpBufferTimer > 0 && isOnGround && !isPlayerHit) {
       jump();
-      jumpBufferTimer = 0; // Сбрасываем буфер после прыжка
+      jumpBufferTimer = 0;
     }
 
-    // ИСПРАВЛЕНИЕ: Устанавливаем горизонтальную скорость всегда
-
-    if (isOnGround) {
-      velocity.x = speed;
-    }
-
-    // Применяем гравитацию
-    velocity.y += gravity * dt;
-
-    // ИСПРАВЛЕНИЕ: Движение по X и Y применяется всегда, не только на земле
+    // ЧИСТАЯ ЛОГИКА: Разделяем нормальное состояние и hit
     if (!isPlayerHit) {
+      // Нормальное движение
+      velocity.x = speed;
+      velocity.y += gravity * dt;
+
       position.x += velocity.x * dt;
       position.y += velocity.y * dt;
+    } else {
+      // Во время hit - только падение/отскок
+      velocity.y += gravity * dt;
+
+      // X движение от отката (velocity.x уже установлен в onCollision)
+      position.x += velocity.x * dt;
+      position.y += velocity.y * dt;
+
+      // Постепенно замедляем откат назад
+      velocity.x *= 0.95; // Трение
     }
 
     updatePlayerState();
@@ -193,46 +197,46 @@ class Player extends SpriteAnimationGroupComponent
   @override
   void onCollision(Set<Vector2> intersectionPoints, PositionComponent other) {
     super.onCollision(intersectionPoints, other);
+
+    // Ground обрабатываем ПЕРВЫМ и выходим
     if (other is Ground) {
       if (velocity.y > 0) {
         velocity.y = 0;
         position.y = other.position.y - size.y;
         isOnGround = true;
       }
+      return; // ВАЖНО: Выходим, не проверяем других
     }
 
     if (other is Platforms) {
       final playerBottom = position.y + size.y;
       final platformTop = other.position.y;
-      // Игрок должен быть сверху платформы и падать вниз
+
       if (velocity.y > 0 &&
           playerBottom - velocity.y * lastDt <= platformTop + 5) {
         velocity.y = 0;
         position.y = platformTop - size.y;
         isOnGround = true;
       }
+      return;
     }
 
-    if (other is Pig || other is Snake) {
-      if (velocity.x > 0) {
-        print("*****BUMM");
-        isPlayerHit = true;
-        hitTimer = hitDuration; // Запускаем таймер анимации
-        velocity.x = 0; // Останавливаем движение
-        velocity.y = -300; // Небольшой отскок назад
-      }
+    if ((other is Pig || other is Snake) && !isPlayerHit) {
+      print("*****BUMM");
+      isPlayerHit = true;
+      hitTimer = hitDuration;
+
+      velocity.x = -150; // Откат назад
+      // velocity.y = -350; // Отскок вверх
     }
   }
 
   @override
   void onCollisionEnd(PositionComponent other) {
     super.onCollisionEnd(other);
-    if (other is Ground) {
+    if (other is Ground || other is Platforms) {
       isOnGround = false;
     }
-    if (other is Platforms) {
-      isOnGround = false;
-      isPlayerHit = false;
-    }
+    // НИКАКИХ других сбросов здесь!
   }
 }

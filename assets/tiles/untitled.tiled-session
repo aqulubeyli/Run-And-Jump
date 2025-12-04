@@ -136,15 +136,15 @@
         },
         "level-1.tmx": {
             "expandedObjectLayers": [
+                3,
                 4,
-                2,
-                3
+                2
             ],
-            "scale": 1.0832,
-            "selectedLayer": 4,
+            "scale": 0.6249,
+            "selectedLayer": 0,
             "viewCenter": {
-                "x": 1953.009601181684,
-                "y": 661.4660265878879
+                "x": 3202.912465994559,
+                "y": 1311.4098255720914
             }
         },
         "level1Envi.tsx": {

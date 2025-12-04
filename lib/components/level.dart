@@ -13,15 +13,43 @@ class Level extends World {
   final String levelName;
   final Player player;
   Level({required this.levelName, required this.player});
-
   late TiledComponent level;
   Vector2 get mapSize => Vector2(level.width, level.height);
 
   @override
   FutureOr<void> onLoad() async {
-    level = await TiledComponent.load(levelName, Vector2.all(32));
+    level = await TiledComponent.load('$levelName.tmx', Vector2.all(32));
     add(level);
 
+    spawnobjects();
+
+    gameobjects();
+
+    return super.onLoad();
+  }
+
+  // Collision objects
+  void gameobjects() {
+    final ground = level.tileMap.getLayer<ObjectGroup>('ground');
+    if (ground != null) {
+      for (final obj in ground.objects) {
+        add(Ground(obj));
+      }
+    } else {
+      print("No ground layer found");
+    }
+
+    final platforms = level.tileMap.getLayer<ObjectGroup>('platforms');
+    if (platforms != null) {
+      for (final obj in platforms.objects) {
+        add(Platforms(obj));
+      }
+    } else {
+      print("No platorms layer found");
+    }
+  }
+
+  void spawnobjects() {
     try {
       final spawnpoint = level.tileMap.getLayer<ObjectGroup>("spawnpoint");
       for (final point in spawnpoint!.objects) {
@@ -58,25 +86,5 @@ class Level extends World {
     } catch (e) {
       print("Error loading spawnpoints: $e");
     }
-
-    final ground = level.tileMap.getLayer<ObjectGroup>('ground');
-    if (ground != null) {
-      for (final obj in ground.objects) {
-        add(Ground(obj));
-      }
-    } else {
-      print("No ground layer found");
-    }
-
-    final platforms = level.tileMap.getLayer<ObjectGroup>('platforms');
-    if (platforms != null) {
-      for (final obj in platforms.objects) {
-        add(Platforms(obj));
-      }
-    } else {
-      print("No platorms layer found");
-    }
-
-    return super.onLoad();
   }
 }
