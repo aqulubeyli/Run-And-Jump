@@ -2,6 +2,7 @@ import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:run_and_jump/components/coin.dart';
 import 'package:run_and_jump/components/ground.dart';
 import 'package:run_and_jump/components/pig.dart';
 import 'package:run_and_jump/components/platforms.dart';
@@ -37,12 +38,16 @@ class Player extends SpriteAnimationGroupComponent
   double hitTimer = 0.0; // Таймер для анимации hit
   final double hitDuration = 0.64; // 8 кадров * 0.08 = 0.64 секунды
 
+  // coin
+  int coins = 0;
   @override
   Future<void> onLoad() async {
     await super.onLoad();
 
     //Animaciya ucun spritlari oxuyuruq
-    final runSprite = await game.images.load('player/Run_32_32.png');
+    final runSprite = await game.images.load(
+      'player/Aydin/runnerCharacter.png',
+    );
     final jumpSprite = await game.images.load('player/Jump_32_32.png');
     final hitSprite = await game.images.load('player/Hit_32_32.png');
     final fallSprite = await game.images.load('player/Fall_32_32.png');
@@ -228,6 +233,11 @@ class Player extends SpriteAnimationGroupComponent
 
       velocity.x = -150; // Откат назад
       // velocity.y = -350; // Отскок вверх
+    }
+
+    if (other is Coin) {
+      coins++;
+      print("Coins: $coins");
     }
   }
 

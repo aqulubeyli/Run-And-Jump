@@ -63,6 +63,10 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/player/
+    - assets/images/player/Ninja Frog/
+    - assets/images/player/Pink Man/
+    - assets/images/player/Virtual Guy/
+    - assets/images/player/Aydin/
     - assets/images/coin/
     - assets/images/enemy/
     - assets/images/bg/
